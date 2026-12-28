@@ -1,6 +1,10 @@
 # ─── Dependencies ────────────────────────────────────────────────────────────
 node_modules/
 
+# ─── Per-machine paths and tools ─────────────────────────────────────────────
+# The vault's private local list; template: CLAUDE.local.example.md. Never committed.
+CLAUDE.local.md
+
 # ─── Secrets ─────────────────────────────────────────────────────────────────
 .env
 .env.*

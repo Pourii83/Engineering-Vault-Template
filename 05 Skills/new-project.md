@@ -14,7 +14,9 @@ above it on that list, and ask for the reason it exists now. Continue only on a 
 2. **What and for whom** — one paragraph.
 3. **Track** — own product, client, in-house team, or free time.
 4. **Stack** — framework and version, database, front end. "Undecided" is an answer; record it as an open question.
-5. **Code location** — repository path and remote. If there is none yet, recommend `git init` before the first line of code.
+5. **Code location** — repository path and remote. Add the checkout to the vault's `CLAUDE.local.md` under a
+   stable variable and use that variable in the project notes, never the absolute path. If there is none yet,
+   recommend `git init` before the first line of code.
 6. **Vault kind** — ask this with AskUserQuestion:
    - **Full** — the documentation lives in `01 Projects/<Name>/`. Choose it for most projects.
    - **Pointer only** — the documentation lives inside the code repository and is committed with the code;
@@ -37,7 +39,11 @@ cp -R "01 Projects/_Template" "01 Projects/<Name>"
 In the copy:
 
 1. Rename `10 Knowledge/(C) {{NAME}} — Knowledge Used.md`, using the project's name.
-2. Replace every `{{PLACEHOLDER}}` in `CLAUDE.md`, `STATE.md` and that note. `{{VAULT_ROOT}}` is this vault's absolute path, read from the disk. Fill the technical baseline from the project's files, not from memory; if there is no code yet, say so.
+2. Replace every `{{PLACEHOLDER}}` in `CLAUDE.md`, `STATE.md` and that note. `{{VAULT_ROOT}}` is the relative
+   path from the project folder to the vault root, `../..`. `{{CODE}}` is the `$` plus the checkout's variable
+   name in `CLAUDE.local.md` (for example `$ACME_API`); add its path to that local file first if it is not
+   listed. Fill the technical baseline from the project's files, not from memory; if there is no code yet,
+   say so.
 3. Check that nothing is left, from inside the copy: `grep -rl "{{" .` must print nothing.
 
 Keep all the folders, even empty.
@@ -69,9 +75,12 @@ The documentation for this project lives in its repository, not here:
 Do not add notes here: a second copy would drift from the real one without anyone noticing.
 ```
 
-Copy `_Template` to `<code path>/Vault/` and fill it as in **Full Vault**, with one difference: its `Where Things
-Are` names the repository path. Its rules live in `<code path>/Vault/10 Knowledge/` like any other project's;
-add each one to the registry in the root `02 Knowledge/` under the project's name.
+Copy `_Template` to `<code path>/Vault/` and fill it as in **Full Vault**, with these differences: its `Where
+Things Are` names the repository path, and `{{CODE}}` is that literal path rather than a `$` variable, because
+this copy lives outside the parent vault and cannot read its `CLAUDE.local.md`. Keep `{{VAULT_ROOT}}` as the
+absolute path to the parent vault's root so the link there still resolves. Its rules live in
+`<code path>/Vault/10 Knowledge/` like any other project's; add each one to the registry in the root
+`02 Knowledge/` under the project's name.
 
 ## Register It
 

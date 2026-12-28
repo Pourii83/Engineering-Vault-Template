@@ -23,7 +23,7 @@ the next session — in this project or another — will find.
 3. **Use the house format:**
 
    ```markdown
-   <!-- Created YYYY-MM-DD by Claude. -->
+   <!-- Created YYYY-MM-DD. -->
    # <Area> — The <Name> Rule
 
    **Written:** YYYY-MM-DD, <what triggered it>

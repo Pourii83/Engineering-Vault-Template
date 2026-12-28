@@ -3,7 +3,7 @@
 # {{NAME}} — State
 
 **Updated:** {{DATE}}
-**Last change, always from source:** `git -C "{{CODE_PATH}}" log --oneline -10`
+**Last change, always from source:** `git -C "{{CODE}}" log --oneline -10`
 
 ## Now
 

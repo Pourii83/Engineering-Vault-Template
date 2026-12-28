@@ -92,3 +92,5 @@ Do not commit until they have reviewed the result and approved.
    This must print nothing. `01 Projects/_Template/` keeps its placeholders on purpose, as does this skill.
 5. Tell them how to use it from here: `new-project` to start a project, the end-of-session list to grow the vault,
    and `STATE.md` to continue later. Keep this skill: it does nothing on a vault that is already set up.
+6. On this machine, copy `CLAUDE.local.example.md` to `CLAUDE.local.md`, fill in the code checkouts and tools
+   this computer has, and follow [[setup-machine]]. The filled file is ignored by git and never committed.

@@ -43,6 +43,9 @@ theirs and nobody spends a session resolving merge conflicts. The knowledge (rul
 4. **Remove machine paths from shared notes.** `grep -rnE '[A-Z]:[\\/]|/c/Users' --include=*.md .`, excluding
    build logs (history) and `00 Team/`. Replace each with a path from the repository root, or a variable named in
    `CLAUDE.local.example.md` (`$CODE`, or one per repository). Commands in `COMMANDS.md` use the variables.
+   Then replace the parent vault's own variables (`$ACME_API`, …), which [[new-project]] put in `CLAUDE.md` and
+   `STATE.md`: a teammate does not have that list. `grep -rnE '\$[A-Z][A-Z0-9_]+' --include=*.md .` must show
+   only variables named in this project's `CLAUDE.local.example.md`.
 5. **Write `CLAUDE.local.md`** for this machine from the example, with the parent vault set to this vault's
    `CLAUDE.md`. Replace the project `CLAUDE.md`'s **Root Vault** section with the block below.
 6. **Make it a repository.** `git init` inside the project folder (if needed), add the remote, and add

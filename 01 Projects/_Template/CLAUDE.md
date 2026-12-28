@@ -18,8 +18,8 @@ project's file wins for project work.
 ## Where Things Are
 
 ```
-{{CODE_PATH}}                     ← source (git repo)
-{{VAULT_ROOT}}/01 Projects/{{NAME}}/   ← this vault
+{{CODE}}                          ← source (git repo)
+01 Projects/{{NAME}}/             ← this vault
 ```
 
 
@@ -30,7 +30,7 @@ project's file wins for project work.
 
 ## Conventions
 
-- `(C)` prefix on notes Claude creates.
+- `(C)` prefix on notes an agent creates.
 - Code, comments and file names in English.
 {{PROJECT_RULES}}
 
@@ -65,4 +65,4 @@ folder with a row in the index; a rule another project already has is copied in,
 ## Current Status
 
 Where the project stands, what is next and what is deferred: `STATE.md` in this folder. Read it first.
-The last change: `git -C "{{CODE_PATH}}" log --oneline -10`.
+The last change: `git -C "{{CODE}}" log --oneline -10`.
